@@ -1,14 +1,14 @@
 {
   "refresh_ok": true,
-  "fetched_at": "2026-12-17T19:46:18+00:00",
+  "fetched_at": "2026-12-18T19:48:00+00:00",
   "source_data_as_of": "2026-11-19T00:00:00",
   "source_loaded_at": "2026-12-15T13:19:52.250000",
   "provisional_checked_through": "2026-08-12T00:00:00",
   "official_records": 374,
   "open_provisional_records": 2,
-  "snapshot": "fatalities_20261217T194618Z.parquet",
-  "raw_snapshot": "raw/2026-12-17/dau3-4s8f_2026-12-17T194618Z.json",
-  "raw_manifest": "raw/2026-12-17/manifest_2026-12-17T194618Z.json",
+  "snapshot": "fatalities_20261218T194800Z.parquet",
+  "raw_snapshot": "raw/2026-12-18/dau3-4s8f_2026-12-18T194800Z.json",
+  "raw_manifest": "raw/2026-12-18/manifest_2026-12-18T194800Z.json",
   "revisions_detected": 0,
   "revision_log_rows": 11
 }
