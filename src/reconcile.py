@@ -127,6 +127,21 @@ def compare_snapshots(
     return pd.DataFrame(changes, columns=REVISION_COLUMNS)
 
 
+def _align_revision_dtypes(frame: pd.DataFrame) -> pd.DataFrame:
+    """Align datetime units across freshly built and parquet-loaded revision frames.
+
+    Parquet round-trips can return timestamp columns in microsecond units while
+    freshly constructed change frames use nanosecond units, and pd.concat
+    cannot merge the two. Normalizing to nanoseconds keeps the append idempotent
+    regardless of how the stored file was written.
+    """
+    frame = frame.copy()
+    for column in frame.columns:
+        if pd.api.types.is_datetime64_any_dtype(frame[column]):
+            frame[column] = frame[column].astype("datetime64[ns]")
+    return frame
+
+
 def append_revision_log(path: Path, changes: pd.DataFrame) -> pd.DataFrame:
     if path.exists():
         existing = pd.read_parquet(path)
@@ -134,6 +149,8 @@ def append_revision_log(path: Path, changes: pd.DataFrame) -> pd.DataFrame:
         existing = pd.DataFrame(columns=changes.columns)
     if changes.empty:
         return existing
+    existing = _align_revision_dtypes(existing)
+    changes = _align_revision_dtypes(changes)
     combined = pd.concat([existing, changes], ignore_index=True)
     combined = combined.drop_duplicates("revision_id", keep="first").sort_values("observed_at")
     path.parent.mkdir(parents=True, exist_ok=True)
