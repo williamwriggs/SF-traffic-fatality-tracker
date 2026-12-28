@@ -66,15 +66,16 @@ export function coverageDate(
   includeProvisional: boolean,
 ): Date {
   if (isCompleteYear(records, year)) return new Date(Date.UTC(year, 11, 31, 12));
-  if (includeProvisional && status.provisional_checked_through) {
-    return dateOnly(status.provisional_checked_through);
-  }
-  const latestOfficialCollision = records
-    .filter((record) => record.year === year && record.record_status === "official")
+    //  Provisional  lag  must  not  hide  later  official  records.
+      const  checkedThrough  =  includeProvisional && status.provisional_checked_through
+        ? dateOnly(status.provisional_checked_through)  :  new  Date(0);
+      const latestOfficialCollision = records
+      .filter((record) => record.year === year && record.record_status === "official")
     .map((record) => record.collision_date)
     .sort()
     .at(-1);
-  return dateOnly(latestOfficialCollision || status.fetched_at);
+    const  latestOfficial=   dateOnly(latestOfficialCollision || status.fetched_at);
+    return  checkedThrough  >  latestOfficial  ?  checkedThrough  :  latestOfficial;
 }
 
 export function filterThrough(records: FatalityRecord[], end: Date): FatalityRecord[] {
