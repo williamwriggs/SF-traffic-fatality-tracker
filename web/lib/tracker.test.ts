@@ -58,6 +58,7 @@ describe("tracker metrics", () => {
 
     expect(coverageDate(records, status, 2026, false).toISOString().slice(0, 10)).toBe("2026-06-12");
     expect(coverageDate(records, status, 2026, true).toISOString().slice(0, 10)).toBe("2026-08-12");
+    expect(coverageDate([...records,row("e","2026-10-24")],status,2026,true).toISOString().slice(0,10)).toBe("2026-10-24");
   });
 
   it("detects additions and field changes between snapshots", () => {
